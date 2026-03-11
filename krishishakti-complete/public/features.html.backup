@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiShakti - Features</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/features.css">
+</head>
+<body>
+    <div class="container feature-screen" id="featureScreen">
+        <!-- Navigation -->
+        <nav class="feature-nav">
+            <button class="back-btn" onclick="goBackToDashboard()">← Back</button>
+            <h3 id="featureNavTitle">Feature</h3>
+        </nav>
+
+        <!-- Crop Recommendation -->
+        <div class="feature-content hidden" id="crop-recommendation">
+            <h2 id="cropRecTitle">Crop Recommendation</h2>
+
+            <div class="info-card">
+                <h3>Based on Your Profile:</h3>
+                <div class="profile-summary">
+                    <p><strong>Soil Type:</strong> <span id="cropSoilType"></span></p>
+                    <p><strong>Land Size:</strong> <span id="cropLandSize"></span> acres</p>
+                    <p><strong>Water Source:</strong> <span id="cropWaterSource"></span></p>
+                </div>
+            </div>
+
+            <div class="recommendation-card">
+                <h3>🌟 Recommended Crop</h3>
+                <div class="crop-details">
+                    <h2 class="crop-name">Tomatoes</h2>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-label">Expected Profit</div>
+                            <div class="metric-value profit">18%</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Risk Level</div>
+                            <div class="metric-value risk">Low</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Season</div>
+                            <div class="metric-value">Kharif</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alternative-crops">
+                <h3>Alternative Crops:</h3>
+                <div class="crop-list">
+                    <div class="crop-item">Cotton - 15% profit, Medium risk</div>
+                    <div class="crop-item">Wheat - 12% profit, Low risk</div>
+                    <div class="crop-item">Sugarcane - 20% profit, High risk</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Smart Irrigation -->
+        <div class="feature-content hidden" id="irrigation">
+            <h2 id="irrigationTitle">Smart Irrigation Prediction</h2>
+
+            <div class="iot-simulation">
+                <h3>IoT Sensor Data (Live Simulation)</h3>
+
+                <div class="sensor-grid">
+                    <div class="sensor-card">
+                        <div class="sensor-label">Soil Moisture</div>
+                        <div class="sensor-value" id="soilMoisture">65%</div>
+                        <div class="sensor-chart">
+                            <canvas id="moistureChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="sensor-card">
+                        <div class="sensor-label">Temperature</div>
+                        <div class="sensor-value" id="temperature">28°C</div>
+                        <div class="sensor-chart">
+                            <canvas id="tempChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="sensor-card">
+                        <div class="sensor-label">Humidity</div>
+                        <div class="sensor-value" id="humidity">72%</div>
+                        <div class="sensor-chart">
+                            <canvas id="humidityChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="irrigation-alert" id="irrigationAlert">
+                <div class="alert-icon">⚠️</div>
+                <div class="alert-content">
+                    <h3>Irrigation Recommendation</h3>
+                    <p id="irrigationMessage">Soil moisture is optimal. Next irrigation in 2 days.</p>
+                </div>
+            </div>
+
+            <div class="irrigation-schedule">
+                <h3>Irrigation Schedule</h3>
+                <div class="schedule-list">
+                    <div class="schedule-item">
+                        <span class="date">Today</span>
+                        <span class="action">✓ Completed</span>
+                    </div>
+                    <div class="schedule-item upcoming">
+                        <span class="date">In 2 days</span>
+                        <span class="action">🔔 Scheduled</span>
+                    </div>
+                    <div class="schedule-item">
+                        <span class="date">In 5 days</span>
+                        <span class="action">📅 Planned</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fertilizer Recommendation -->
+        <div class="feature-content hidden" id="fertilizer">
+            <h2 id="fertilizerTitle">Fertilizer Recommendations</h2>
+
+            <div class="npk-recommendation">
+                <h3>Recommended NPK Ratio</h3>
+                <div class="npk-display">
+                    <div class="npk-value">
+                        <span class="npk-label">N</span>
+                        <span class="npk-number">19</span>
+                    </div>
+                    <div class="npk-separator">:</div>
+                    <div class="npk-value">
+                        <span class="npk-label">P</span>
+                        <span class="npk-number">19</span>
+                    </div>
+                    <div class="npk-separator">:</div>
+                    <div class="npk-value">
+                        <span class="npk-label">K</span>
+                        <span class="npk-number">19</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fertilizer-timing">
+                <h3>Application Timing</h3>
+                <div class="timing-alert">
+                    <p>🌧️ <strong>Weather Alert:</strong> Heavy rain expected in 2 days. Avoid application before rain.</p>
+                </div>
+                <p><strong>Best Time:</strong> Apply 3 days from now, early morning</p>
+            </div>
+
+            <div class="price-range-selector">
+                <h3>Select Price Range</h3>
+                <div class="price-buttons">
+                    <button class="price-btn" onclick="filterFertilizers('low')">₹ Low (< ₹500)</button>
+                    <button class="price-btn" onclick="filterFertilizers('medium')">₹₹ Medium (₹500-1000)</button>
+                    <button class="price-btn" onclick="filterFertilizers('high')">₹₹₹ Premium (> ₹1000)</button>
+                </div>
+            </div>
+
+            <div class="dealer-contacts">
+                <h3>Fertilizer Dealers</h3>
+                <div class="dealer-list" id="fertilizerDealers">
+                    <div class="dealer-card">
+                        <div class="dealer-info">
+                            <h4>Agro Suppliers Co.</h4>
+                            <p>NPK 19:19:19 - ₹450/bag</p>
+                            <p>📍 5 km away</p>
+                        </div>
+                        <a href="tel:7349546345" class="call-btn">📞 Call</a>
+                    </div>
+                    <div class="dealer-card">
+                        <div class="dealer-info">
+                            <h4>Farmer's Choice</h4>
+                            <p>Organic Fertilizer - ₹650/bag</p>
+                            <p>📍 8 km away</p>
+                        </div>
+                        <a href="tel:7975893443" class="call-btn">📞 Call</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pest Detection -->
+        <div class="feature-content hidden" id="pest-detection">
+            <h2 id="pestTitle">Pest & Disease Detection</h2>
+
+            <div class="camera-section">
+                <h3>Upload Crop Image</h3>
+                <div class="upload-area" onclick="document.getElementById('pestImage').click()">
+                    <input type="file" id="pestImage" accept="image/*" onchange="analyzePestImage(event)" style="display:none">
+                    <div class="upload-icon">📷</div>
+                    <p>Click to upload or take a photo</p>
+                </div>
+                <div class="image-preview hidden" id="pestImagePreview">
+                    <img id="previewImg" src="" alt="Crop Image">
+                </div>
+            </div>
+
+            <div class="pest-result hidden" id="pestResult">
+                <div class="result-card">
+                    <h3>Detection Result</h3>
+                    <div class="pest-detected">
+                        <h4 id="pestName">Leaf Blight Detected</h4>
+                        <p id="pestConfidence">Confidence: 87%</p>
+                    </div>
+                </div>
+
+                <div class="remedy-card">
+                    <h3>Recommended Remedies</h3>
+                    <ul id="remedyList">
+                        <li>Remove infected leaves immediately</li>
+                        <li>Apply copper-based fungicide</li>
+                        <li>Improve air circulation between plants</li>
+                        <li>Avoid overhead watering</li>
+                    </ul>
+                </div>
+
+                <div class="outbreak-prediction">
+                    <h3>Outbreak Risk Prediction</h3>
+                    <p>Based on 82% humidity and weather trends:</p>
+                    <div class="risk-meter">
+                        <div class="risk-level medium">
+                            <span>Fungal Outbreak Risk: 35%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Market Prices -->
+        <div class="feature-content hidden" id="market">
+            <h2 id="marketTitle">Market Selling Advice</h2>
+
+            <div class="current-price">
+                <h3>Current Mandi Price</h3>
+                <div class="price-display">
+                    <div class="crop-name">Tomatoes</div>
+                    <div class="price-value">₹1,800 <span class="unit">per quintal</span></div>
+                    <div class="price-change positive">↑ 5% from last week</div>
+                </div>
+            </div>
+
+            <div class="price-forecast">
+                <h3>7-Day AI Forecast</h3>
+                <div class="forecast-chart">
+                    <canvas id="priceChart"></canvas>
+                </div>
+                <div class="forecast-recommendation">
+                    <p>📈 <strong>Forecast:</strong> 12% increase expected in next 3 days</p>
+                    <p class="recommendation"><strong>Recommendation: HOLD</strong> - Better prices expected</p>
+                    <p class="reasoning">Reasoning: Increased demand from nearby cities, reduced supply from other regions</p>
+                </div>
+            </div>
+
+            <div class="direct-buyers">
+                <h3>Direct Market Buyers (No Middlemen)</h3>
+                <div class="buyer-list">
+                    <div class="buyer-card">
+                        <div class="buyer-info">
+                            <h4>Fresh Vegetables Co.</h4>
+                            <p>Buying: Tomatoes, Onions, Potatoes</p>
+                            <p>Rate: ₹1,850/quintal</p>
+                            <p>📍 Bangalore Market</p>
+                        </div>
+                        <a href="tel:7349546345" class="call-btn">📞 Call Dealer</a>
+                    </div>
+                    <div class="buyer-card">
+                        <div class="buyer-info">
+                            <h4>Direct Farm Exports</h4>
+                            <p>Buying: All vegetables</p>
+                            <p>Rate: ₹1,900/quintal</p>
+                            <p>📍 Mysore Hub</p>
+                        </div>
+                        <a href="tel:7975893443" class="call-btn">📞 Call Dealer</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="storage-recommendations">
+                <h3>Storage & Transportation</h3>
+
+                <div class="price-range-selector">
+                    <h4>Select Price Range</h4>
+                    <div class="price-buttons">
+                        <button class="price-btn" onclick="filterStorage('low')">₹ Budget</button>
+                        <button class="price-btn" onclick="filterStorage('medium')">₹₹ Standard</button>
+                        <button class="price-btn" onclick="filterStorage('high')">₹₹₹ Premium</button>
+                    </div>
+                </div>
+
+                <div class="storage-list" id="storageProviders">
+                    <div class="storage-card">
+                        <h4>Cold Storage Facility</h4>
+                        <p>Rate: ₹5/kg/month</p>
+                        <p>📍 10 km away</p>
+                        <a href="tel:9876543210" class="call-btn">📞 Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Government Subsidies -->
+        <div class="feature-content hidden" id="subsidies">
+            <h2 id="subsidyTitle">Government Schemes & Subsidies</h2>
+
+            <div class="eligibility-check">
+                <h3>Your Eligibility Status</h3>
+                <div class="eligible-schemes">
+                    <div class="scheme-card eligible">
+                        <div class="scheme-status">✓ Eligible</div>
+                        <h4>PM-KISAN Scheme</h4>
+                        <p>Direct income support of ₹6,000/year</p>
+                        <button class="apply-btn" onclick="applyScheme('pmkisan')">Apply Now</button>
+                    </div>
+
+                    <div class="scheme-card eligible">
+                        <div class="scheme-status">✓ Eligible</div>
+                        <h4>Soil Health Card Scheme</h4>
+                        <p>Free soil testing and nutrient management</p>
+                        <button class="apply-btn" onclick="applyScheme('soilhealth')">Apply Now</button>
+                    </div>
+
+                    <div class="scheme-card women-only">
+                        <div class="scheme-status">✓ Eligible</div>
+                        <h4>Karnataka Women Agriculture Subsidy</h4>
+                        <p>50% subsidy on farm equipment for women farmers</p>
+                        <button class="apply-btn" onclick="applyScheme('womenagri')">Apply Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="loan-schemes">
+                <h3>Agricultural Loans</h3>
+                <div class="loan-list">
+                    <div class="loan-card">
+                        <h4>Kisan Credit Card (KCC)</h4>
+                        <p>Up to ₹3 lakhs at 7% interest</p>
+                        <p><strong>How to use:</strong> Purchase seeds, fertilizers, and equipment</p>
+                        <button class="apply-btn" onclick="applyLoan('kcc')">Check Eligibility</button>
+                    </div>
+
+                    <div class="loan-card">
+                        <h4>Crop Loan Scheme</h4>
+                        <p>Up to ₹5 lakhs at 4% interest (with subsidy)</p>
+                        <p><strong>How to use:</strong> Working capital for cultivation</p>
+                        <button class="apply-btn" onclick="applyLoan('crop')">Check Eligibility</button>
+                    </div>
+                </div>
+
+                <div class="loan-planning">
+                    <h3>Smart Loan Planning</h3>
+                    <p>Based on your 5-acre land and tomato crop:</p>
+                    <ul>
+                        <li>Recommended loan amount: ₹1,50,000</li>
+                        <li>Allocation: Seeds (₹20,000), Fertilizers (₹40,000), Labor (₹60,000), Equipment (₹30,000)</li>
+                        <li>Expected ROI: 22% in 4 months</li>
+                        <li>Repayment plan: 3 installments after harvest</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profit Calculator -->
+        <div class="feature-content hidden" id="profit-calculator">
+            <h2 id="profitTitle">Profit Calculator</h2>
+
+            <div class="calculator-form">
+                <h3>Input Your Details</h3>
+                <form id="profitForm" onsubmit="return calculateProfit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Land Size (acres)</label>
+                            <input type="number" id="calcLandSize" value="5" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Crop</label>
+                            <select id="calcCrop" required>
+                                <option value="tomatoes">Tomatoes</option>
+                                <option value="onions">Onions</option>
+                                <option value="wheat">Wheat</option>
+                                <option value="rice">Rice</option>
+                                <option value="cotton">Cotton</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Investment (₹)</label>
+                            <input type="number" id="calcInvestment" value="50000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Labour Cost (₹)</label>
+                            <input type="number" id="calcLabour" value="30000" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="calculate-btn">Calculate Profit</button>
+                </form>
+            </div>
+
+            <div class="profit-results hidden" id="profitResults">
+                <h3>Projected Results</h3>
+
+                <div class="result-grid">
+                    <div class="result-card">
+                        <div class="result-label">Expected Revenue</div>
+                        <div class="result-value revenue" id="resultRevenue">₹1,80,000</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-label">Total Cost</div>
+                        <div class="result-value cost" id="resultCost">₹80,000</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-label">Net Profit</div>
+                        <div class="result-value profit" id="resultProfit">₹1,00,000</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-label">Risk Factor</div>
+                        <div class="result-value risk" id="resultRisk">15%</div>
+                    </div>
+                </div>
+
+                <div class="profit-chart">
+                    <canvas id="profitChart"></canvas>
+                </div>
+
+                <div class="risk-factors">
+                    <h4>Risk Considerations:</h4>
+                    <ul>
+                        <li>Weather variability: Medium risk</li>
+                        <li>Market price fluctuation: 10-15%</li>
+                        <li>Pest outbreak possibility: Low (with proper management)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dealers Contact -->
+        <div class="feature-content hidden" id="dealers">
+            <h2 id="dealerTitle">Contact Dealers & Services</h2>
+
+            <div class="dealer-categories">
+                <h3>Select Category</h3>
+                <div class="category-tabs">
+                    <button class="tab-btn active" onclick="showDealerCategory('market')">Market Buyers</button>
+                    <button class="tab-btn" onclick="showDealerCategory('fertilizer')">Fertilizer Dealers</button>
+                    <button class="tab-btn" onclick="showDealerCategory('agritech')">Agritech Equipment</button>
+                    <button class="tab-btn" onclick="showDealerCategory('seeds')">Seeds & Nursery</button>
+                    <button class="tab-btn" onclick="showDealerCategory('storage')">Storage Facilities</button>
+                </div>
+            </div>
+
+            <!-- Market Buyers -->
+            <div class="dealer-category-content" id="dealer-market">
+                <div class="price-range-selector">
+                    <h4>Filter by Buying Price</h4>
+                    <div class="price-buttons">
+                        <button class="price-btn" onclick="filterDealersByPrice('market', 'all')">All Prices</button>
+                        <button class="price-btn" onclick="filterDealersByPrice('market', 'high')">High (> ₹1,500/q)</button>
+                        <button class="price-btn" onclick="filterDealersByPrice('market', 'medium')">Medium (₹1,000-1,500/q)</button>
+                    </div>
+                </div>
+
+                <div class="dealer-list">
+                    <div class="dealer-card">
+                        <h4>Fresh Vegetables Co.</h4>
+                        <p>Buying: Tomatoes, Onions, Potatoes</p>
+                        <p>Rate: ₹1,850/quintal</p>
+                        <p>📍 Bangalore Market</p>
+                        <a href="tel:7349546345" class="call-btn">📞 7349546345</a>
+                    </div>
+                    <div class="dealer-card">
+                        <h4>Direct Farm Exports</h4>
+                        <p>Buying: All vegetables</p>
+                        <p>Rate: ₹1,900/quintal</p>
+                        <p>📍 Mysore Hub</p>
+                        <a href="tel:7975893443" class="call-btn">📞 7975893443</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fertilizer Dealers -->
+            <div class="dealer-category-content hidden" id="dealer-fertilizer">
+                <div class="price-range-selector">
+                    <h4>Filter by Price Range</h4>
+                    <div class="price-buttons">
+                        <button class="price-btn" onclick="filterDealersByPrice('fertilizer', 'all')">All Prices</button>
+                        <button class="price-btn" onclick="filterDealersByPrice('fertilizer', 'low')">Budget (< ₹500)</button>
+                        <button class="price-btn" onclick="filterDealersByPrice('fertilizer', 'medium')">Standard (₹500-1,000)</button>
+                        <button class="price-btn" onclick="filterDealersByPrice('fertilizer', 'high')">Premium (> ₹1,000)</button>
+                    </div>
+                </div>
+
+                <div class="dealer-list">
+                    <div class="dealer-card">
+                        <h4>Agro Suppliers Co.</h4>
+                        <p>NPK 19:19:19 - ₹450/bag (Budget)</p>
+                        <p>📍 5 km away</p>
+                        <a href="tel:7349546345" class="call-btn">📞 7349546345</a>
+                    </div>
+                    <div class="dealer-card">
+                        <h4>Farmer's Choice</h4>
+                        <p>Organic Fertilizer - ₹650/bag (Standard)</p>
+                        <p>📍 8 km away</p>
+                        <a href="tel:7975893443" class="call-btn">📞 7975893443</a>
+                    </div>
+                    <div class="dealer-card">
+                        <h4>Premium Agro Solutions</h4>
+                        <p>Advanced NPK + Micronutrients - ₹1,200/bag (Premium)</p>
+                        <p>📍 12 km away</p>
+                        <a href="tel:9876543210" class="call-btn">📞 9876543210</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agritech Equipment -->
+            <div class="dealer-category-content hidden" id="dealer-agritech">
+                <div class="price-range-selector">
+                    <h4>Filter by Service Type</h4>
+                    <div class="price-buttons">
+                        <button class="price-btn" onclick="filterAgritech('all')">All Services</button>
+                        <button class="price-btn" onclick="filterAgritech('rent')">Rental Only</button>
+                        <button class="price-btn" onclick="filterAgritech('buy')">Purchase Only</button>
+                    </div>
+                </div>
+
+                <div class="dealer-list">
+                    <div class="dealer-card">
+                        <h4>Modern Farm Equipment</h4>
+                        <p>Services: Tractor, Harvester, Plough</p>
+                        <p>Rental: ₹500/hour | Purchase: ₹5-15 lakhs</p>
+                        <p>📍 10 km away</p>
+                        <a href="tel:9876543210" class="call-btn">📞 9876543210</a>
+                    </div>
+                    <div class="dealer-card">
+                        <h4>Smart Agritech Solutions</h4>
+                        <p>Services: Drone spraying, Smart sensors</p>
+                        <p>Rental: ₹300/hour | Purchase: ₹2-8 lakhs</p>
+                        <p>📍 15 km away</p>
+                        <a href="tel:8765432109" class="call-btn">📞 8765432109</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seeds & Nursery -->
+            <div class="dealer-category-content hidden" id="dealer-seeds">
+                <div class="price-range-selector">
+                    <h4>Filter by Price Range</h4>
+                    <div class="price-buttons">
+                        <button class="price-btn" onclick="filterDealersByPrice('seeds', 'all')">All Prices</button>
+                        <button class="price-btn" onclick="filterDealersByPrice('seeds', 'low')">Budget (< ₹200/kg)</button>
+                        <button class="price-btn" onclick="filterDealersByPrice('seeds', 'medium')">Standard (₹200-500/kg)</button>
+                        <button class="price-btn" onclick="filterDealersByPrice('seeds', 'high')">Hybrid (> ₹500/kg)</button>
+                    </div>
+                </div>
+
+                <div class="dealer-list">
+                    <div class="dealer-card">
+                        <h4>Quality Seeds Nursery</h4>
+                        <p>Variety: Tomato, Onion, Chilli seeds</p>
+                        <p>Price: ₹150-400/kg</p>
+                        <p>📍 6 km away</p>
+                        <a href="tel:7349546345" class="call-btn">📞 7349546345</a>
+                    </div>
+                    <div class="dealer-card">
+                        <h4>Hybrid Seeds Center</h4>
+                        <p>Variety: All hybrid varieties</p>
+                        <p>Price: ₹500-800/kg</p>
+                        <p>📍 8 km away</p>
+                        <a href="tel:7975893443" class="call-btn">📞 7975893443</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Storage Facilities -->
+            <div class="dealer-category-content hidden" id="dealer-storage">
+                <div class="price-range-selector">
+                    <h4>Filter by Price Range</h4>
+                    <div class="price-buttons">
+                        <button class="price-btn" onclick="filterDealersByPrice('storage', 'all')">All Prices</button>
+                        <button class="price-btn" onclick="filterDealersByPrice('storage', 'low')">Budget (< ₹3/kg/month)</button>
+                        <button class="price-btn" onclick="filterDealersByPrice('storage', 'medium')">Standard (₹3-6/kg/month)</button>
+                        <button class="price-btn" onclick="filterDealersByPrice('storage', 'high')">Premium (> ₹6/kg/month)</button>
+                    </div>
+                </div>
+
+                <div class="dealer-list">
+                    <div class="dealer-card">
+                        <h4>Basic Storage Warehouse</h4>
+                        <p>Type: Standard warehouse</p>
+                        <p>Rate: ₹2/kg/month</p>
+                        <p>📍 12 km away</p>
+                        <a href="tel:9876543210" class="call-btn">📞 9876543210</a>
+                    </div>
+                    <div class="dealer-card">
+                        <h4>Cold Storage Facility</h4>
+                        <p>Type: Temperature controlled</p>
+                        <p>Rate: ₹5/kg/month</p>
+                        <p>📍 10 km away</p>
+                        <a href="tel:8765432109" class="call-btn">📞 8765432109</a>
+                    </div>
+                    <div class="dealer-card">
+                        <h4>Premium Cold Chain</h4>
+                        <p>Type: Advanced cold storage + transport</p>
+                        <p>Rate: ₹8/kg/month</p>
+                        <p>📍 15 km away</p>
+                        <a href="tel:7654321098" class="call-btn">📞 7654321098</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Women Finance (Nari Shakti only) -->
+        <div class="feature-content hidden" id="women-finance">
+            <h2 id="womenFinanceTitle">Financial Planning Dashboard</h2>
+
+            <div class="finance-overview">
+                <div class="finance-card">
+                    <h3>Monthly Income</h3>
+                    <div class="amount">₹25,000</div>
+                </div>
+                <div class="finance-card">
+                    <h3>Monthly Expenses</h3>
+                    <div class="amount expense">₹18,000</div>
+                </div>
+                <div class="finance-card">
+                    <h3>Savings</h3>
+                    <div class="amount savings">₹7,000</div>
+                </div>
+            </div>
+
+            <div class="income-tracker">
+                <h3>Income Tracker</h3>
+                <canvas id="incomeChart"></canvas>
+            </div>
+
+            <div class="expense-planner">
+                <h3>Household Expense Planner</h3>
+                <div class="expense-breakdown">
+                    <div class="expense-item">
+                        <span>Farm Operations</span>
+                        <span>₹8,000 (44%)</span>
+                    </div>
+                    <div class="expense-item">
+                        <span>Household</span>
+                        <span>₹6,000 (33%)</span>
+                    </div>
+                    <div class="expense-item">
+                        <span>Education</span>
+                        <span>₹3,000 (17%)</span>
+                    </div>
+                    <div class="expense-item">
+                        <span>Other</span>
+                        <span>₹1,000 (6%)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="savings-suggestions">
+                <h3>💡 Smart Savings Suggestions</h3>
+                <ul>
+                    <li>Consider joining a Self-Help Group (SHG) for better interest rates</li>
+                    <li>Invest ₹2,000/month in Kisan Vikas Patra for guaranteed returns</li>
+                    <li>Save on fertilizer costs by using organic composting (estimated ₹1,500/month)</li>
+                </ul>
+            </div>
+
+            <div class="shg-integration">
+                <h3>Self-Help Group (SHG) Benefits</h3>
+                <div class="shg-card">
+                    <h4>Join Local SHG</h4>
+                    <p>Benefits: Lower interest rates, collective bargaining, skill development</p>
+                    <p>Current members: 45 women farmers in your area</p>
+                    <button class="apply-btn">Join SHG</button>
+                </div>
+            </div>
+
+            <div class="climate-protection">
+                <h3>Climate Protection & Insurance</h3>
+                <div class="insurance-recommendation">
+                    <h4>Recommended: Pradhan Mantri Fasal Bima Yojana</h4>
+                    <p>Premium: ₹750/season</p>
+                    <p>Coverage: Up to ₹50,000 for crop loss</p>
+                    <button class="apply-btn" onclick="applyInsurance()">Get Quote</button>
+                </div>
+
+                <div class="emergency-advisory">
+                    <h4>🌧️ Weather Alert</h4>
+                    <p>Heavy rain expected in 3 days. Secure your crops and harvest ready produce.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/translations.js"></script>
+    <script src="js/features.js"></script>
+    <script src="js/charts.js"></script>
+</body>
+</html>

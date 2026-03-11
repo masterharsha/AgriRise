@@ -1,0 +1,790 @@
+/* Features Page Styles */
+
+.feature-screen {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 0;
+}
+
+.feature-nav {
+    background: white;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.back-btn {
+    padding: 10px 20px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background: #5568d3;
+}
+
+.feature-content {
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-content h2 {
+    color: white;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+}
+
+/* Info Cards */
+.info-card,
+.recommendation-card,
+.iot-simulation,
+.npk-recommendation,
+.camera-section,
+.current-price,
+.price-forecast,
+.eligibility-check,
+.calculator-form {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.info-card h3,
+.recommendation-card h3,
+.iot-simulation h3 {
+    color: #2d3748;
+    margin-bottom: 20px;
+}
+
+.profile-summary p {
+    color: #4a5568;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+/* Crop Recommendation */
+.crop-name {
+    color: #667eea;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.metric {
+    text-align: center;
+    padding: 20px;
+    background: #f7fafc;
+    border-radius: 10px;
+}
+
+.metric-label {
+    color: #718096;
+    margin-bottom: 10px;
+}
+
+.metric-value {
+    font-size: 1.8em;
+    font-weight: bold;
+}
+
+.metric-value.profit {
+    color: #48bb78;
+}
+
+.metric-value.risk {
+    color: #f6ad55;
+}
+
+.alternative-crops {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.crop-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.crop-item {
+    padding: 15px;
+    background: #f7fafc;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+/* IoT Simulation */
+.sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.sensor-card {
+    background: #f7fafc;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.sensor-label {
+    color: #718096;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+}
+
+.sensor-value {
+    font-size: 2em;
+    font-weight: bold;
+    color: #667eea;
+    margin-bottom: 15px;
+}
+
+.sensor-chart {
+    height: 100px;
+    background: white;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.irrigation-alert {
+    background: linear-gradient(135deg, #fef5e7 0%, #fdeaa8 100%);
+    border: 2px solid #f6ad55;
+    border-radius: 15px;
+    padding: 25px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.alert-icon {
+    font-size: 3em;
+}
+
+.alert-content h3 {
+    color: #2d3748;
+    margin-bottom: 10px;
+}
+
+.irrigation-schedule {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.schedule-item {
+    padding: 15px;
+    background: #f7fafc;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.schedule-item.upcoming {
+    background: #e6fffa;
+    border-left: 4px solid #48bb78;
+}
+
+/* NPK Display */
+.npk-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.npk-value {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.npk-label {
+    background: #667eea;
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.npk-number {
+    font-size: 2em;
+    font-weight: bold;
+    color: #2d3748;
+}
+
+.npk-separator {
+    font-size: 2em;
+    color: #cbd5e0;
+}
+
+.fertilizer-timing {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.timing-alert {
+    background: #fef5e7;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+/* Price Range Selector */
+.price-range-selector {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.price-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.price-btn {
+    padding: 12px 24px;
+    background: #f7fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1em;
+}
+
+.price-btn:hover,
+.price-btn.active {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+/* Dealer Contacts */
+.dealer-contacts,
+.dealer-list,
+.storage-list {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.dealer-card,
+.storage-card {
+    background: #f7fafc;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dealer-info h4 {
+    color: #2d3748;
+    margin-bottom: 8px;
+}
+
+.dealer-info p {
+    color: #718096;
+    margin-bottom: 5px;
+}
+
+.call-btn {
+    padding: 10px 20px;
+    background: #48bb78;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.call-btn:hover {
+    background: #38a169;
+}
+
+/* Camera Upload */
+.upload-area {
+    border: 3px dashed #cbd5e0;
+    border-radius: 15px;
+    padding: 60px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.upload-area:hover {
+    border-color: #667eea;
+    background: #f7fafc;
+}
+
+.upload-icon {
+    font-size: 4em;
+    margin-bottom: 20px;
+}
+
+.image-preview {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.image-preview img {
+    max-width: 100%;
+    max-height: 400px;
+    border-radius: 10px;
+}
+
+/* Pest Result */
+.pest-result {
+    margin-top: 30px;
+}
+
+.result-card,
+.remedy-card,
+.outbreak-prediction {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.pest-detected h4 {
+    color: #e53e3e;
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.remedy-card ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.remedy-card li {
+    padding: 12px;
+    background: #f7fafc;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 4px solid #48bb78;
+}
+
+.risk-meter {
+    margin-top: 20px;
+}
+
+.risk-level {
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.risk-level.low {
+    background: #c6f6d5;
+    color: #22543d;
+}
+
+.risk-level.medium {
+    background: #fef5e7;
+    color: #744210;
+}
+
+.risk-level.high {
+    background: #fed7d7;
+    color: #742a2a;
+}
+
+/* Market Prices */
+.price-display {
+    text-align: center;
+    padding: 30px;
+}
+
+.price-display .crop-name {
+    color: #718096;
+    font-size: 1.2em;
+    margin-bottom: 10px;
+}
+
+.price-value {
+    font-size: 3em;
+    font-weight: bold;
+    color: #2d3748;
+}
+
+.price-value .unit {
+    font-size: 0.4em;
+    color: #718096;
+}
+
+.price-change {
+    font-size: 1.2em;
+    margin-top: 10px;
+}
+
+.price-change.positive {
+    color: #48bb78;
+}
+
+.price-change.negative {
+    color: #e53e3e;
+}
+
+.forecast-recommendation {
+    background: #f7fafc;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.recommendation {
+    color: #667eea;
+    font-size: 1.3em;
+    margin: 15px 0;
+}
+
+.reasoning {
+    color: #718096;
+}
+
+/* Subsidies */
+.eligible-schemes {
+    display: grid;
+    gap: 20px;
+}
+
+.scheme-card {
+    background: #f7fafc;
+    padding: 25px;
+    border-radius: 15px;
+    border-left: 5px solid #48bb78;
+}
+
+.scheme-card.women-only {
+    border-left-color: #e53e3e;
+    background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 50%);
+}
+
+.scheme-status {
+    display: inline-block;
+    background: #48bb78;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    margin-bottom: 15px;
+}
+
+.scheme-card h4 {
+    color: #2d3748;
+    margin-bottom: 10px;
+}
+
+.apply-btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.apply-btn:hover {
+    background: #5568d3;
+}
+
+.loan-schemes,
+.loan-planning {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-top: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.loan-list {
+    display: grid;
+    gap: 20px;
+}
+
+.loan-card {
+    background: #f7fafc;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.loan-planning ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.loan-planning li {
+    padding: 10px;
+    background: #f7fafc;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+/* Profit Calculator */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.calculate-btn {
+    width: 100%;
+    padding: 15px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.calculate-btn:hover {
+    background: #5568d3;
+}
+
+.profit-results {
+    margin-top: 30px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.result-card {
+    background: #f7fafc;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.result-label {
+    color: #718096;
+    margin-bottom: 10px;
+}
+
+.result-value {
+    font-size: 2em;
+    font-weight: bold;
+}
+
+.result-value.revenue {
+    color: #667eea;
+}
+
+.result-value.cost {
+    color: #e53e3e;
+}
+
+.result-value.profit {
+    color: #48bb78;
+}
+
+.result-value.risk {
+    color: #f6ad55;
+}
+
+/* Dealer Categories */
+.category-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.tab-btn {
+    padding: 12px 24px;
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.tab-btn:hover,
+.tab-btn.active {
+    background: #667eea;
+    color: white;
+    border-color: #667eea;
+}
+
+.dealer-category-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Women Finance */
+.finance-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.finance-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.finance-card h3 {
+    color: #718096;
+    margin-bottom: 15px;
+}
+
+.amount {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #48bb78;
+}
+
+.amount.expense {
+    color: #e53e3e;
+}
+
+.amount.savings {
+    color: #667eea;
+}
+
+.income-tracker,
+.expense-planner,
+.savings-suggestions,
+.shg-integration,
+.climate-protection {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.expense-breakdown {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.expense-item {
+    padding: 15px;
+    background: #f7fafc;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.savings-suggestions ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.savings-suggestions li {
+    padding: 15px;
+    background: #fef5e7;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 4px solid #f6ad55;
+}
+
+.shg-card,
+.insurance-recommendation {
+    background: #f7fafc;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.emergency-advisory {
+    background: #fef5e7;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 15px;
+    border-left: 4px solid #f6ad55;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .feature-content {
+        padding: 20px;
+    }
+
+    .sensor-grid,
+    .metrics,
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dealer-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .npk-display {
+        flex-wrap: wrap;
+    }
+
+    .category-tabs {
+        flex-direction: column;
+    }
+
+    .price-buttons {
+        flex-direction: column;
+    }
+}

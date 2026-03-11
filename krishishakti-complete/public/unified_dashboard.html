@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiShakti - Unified Agricultural Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2ecc71;
+            --secondary: #27ae60;
+            --accent: #f39c12;
+            --danger: #e74c3c;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-brand h2 {
+            color: var(--primary);
+            font-size: 1.8em;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .voice-toggle-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s;
+        }
+
+        .voice-toggle-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .voice-toggle-btn.active {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7); }
+            50% { box-shadow: 0 0 0 10px rgba(231, 76, 60, 0); }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* Voice Assistant Panel */
+        .voice-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            display: none;
+        }
+
+        .voice-panel.active {
+            display: block;
+        }
+
+        .voice-visualizer {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .mic-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .mic-icon.listening {
+            animation: listening 0.8s infinite alternate;
+        }
+
+        @keyframes listening {
+            from { transform: scale(1); }
+            to { transform: scale(1.2); }
+        }
+
+        .voice-status {
+            font-size: 1.2em;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .voice-transcript {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            min-height: 60px;
+        }
+
+        .voice-response {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .voice-response.active {
+            display: block;
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .feature-module {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .feature-module:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .module-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .module-icon {
+            font-size: 2.5em;
+        }
+
+        .module-title {
+            flex: 1;
+        }
+
+        .module-title h3 {
+            color: var(--dark);
+            font-size: 1.3em;
+            margin-bottom: 5px;
+        }
+
+        .module-title p {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        .module-content {
+            margin-top: 20px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light);
+            border-radius: 10px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+        }
+
+        .btn-secondary {
+            background: var(--accent);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+        }
+
+        /* Results Display */
+        .result-box {
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .result-box.active {
+            display: block;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: var(--light);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Loading Spinner */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border-left: 4px solid #17a2b8;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-brand">
+            <span style="font-size: 2em;">🌾</span>
+            <h2>KrishiShakti</h2>
+        </div>
+        <div class="nav-controls">
+            <button class="voice-toggle-btn" id="voiceToggle" onclick="toggleVoiceMode()">
+                <span id="voiceIcon">🎤</span>
+                <span id="voiceText">Voice Mode</span>
+            </button>
+            <select id="languageSelect" onchange="changeLanguage()" style="padding: 10px; border-radius: 8px; border: 2px solid var(--light);">
+                <option value="en">English</option>
+                <option value="hi">हिन्दी</option>
+                <option value="kn">ಕನ್ನಡ</option>
+                <option value="ta">தமிழ்</option>
+                <option value="te">తెలుగు</option>
+            </select>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Voice Assistant Panel -->
+        <div class="voice-panel" id="voicePanel">
+            <div class="voice-visualizer">
+                <div class="mic-icon" id="micIcon">🎤</div>
+                <div class="voice-status" id="voiceStatus">Voice assistant ready. Click to speak...</div>
+            </div>
+
+            <div class="voice-transcript">
+                <strong>You said:</strong>
+                <p id="transcript">Waiting for your input...</p>
+            </div>
+
+            <div class="voice-response" id="voiceResponseBox">
+                <strong>AI Response:</strong>
+                <p id="voiceResponse"></p>
+                <button class="btn" onclick="speakResponse()">🔊 Hear Response</button>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Crop Recommendation Module -->
+            <div class="feature-module">
+                <div class="module-header">
+                    <div class="module-icon">🌱</div>
+                    <div class="module-title">
+                        <h3>Crop Recommendation</h3>
+                        <p>AI-powered crop selection</p>
+                    </div>
+                </div>
+                <div class="module-content">
+                    <div class="form-group">
+                        <label>Soil Type</label>
+                        <select id="cropSoilType">
+                            <option value="loamy">Loamy</option>
+                            <option value="clay">Clay</option>
+                            <option value="sandy">Sandy</option>
+                            <option value="black">Black</option>
+                            <option value="red">Red</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Season</label>
+                        <select id="cropSeason">
+                            <option value="kharif">Kharif (Monsoon)</option>
+                            <option value="rabi">Rabi (Winter)</option>
+                            <option value="zaid">Zaid (Summer)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Land Size (acres)</label>
+                        <input type="number" id="cropLandSize" placeholder="Enter land size" step="0.1">
+                    </div>
+                    <button class="btn" onclick="getCropRecommendation()">Get Recommendation</button>
+                    <div class="result-box" id="cropResult"></div>
+                </div>
+            </div>
+
+            <!-- Smart Irrigation Module -->
+            <div class="feature-module">
+                <div class="module-header">
+                    <div class="module-icon">💧</div>
+                    <div class="module-title">
+                        <h3>Smart Irrigation</h3>
+                        <p>Water management system</p>
+                    </div>
+                </div>
+                <div class="module-content">
+                    <div class="form-group">
+                        <label>Crop Type</label>
+                        <input type="text" id="irrigationCrop" placeholder="e.g., Rice, Wheat">
+                    </div>
+                    <div class="form-group">
+                        <label>Soil Moisture (%)</label>
+                        <input type="number" id="soilMoisture" placeholder="Current moisture level" min="0" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label>Temperature (°C)</label>
+                        <input type="number" id="temperature" placeholder="Current temperature">
+                    </div>
+                    <button class="btn" onclick="getIrrigationSchedule()">Calculate Schedule</button>
+                    <div class="result-box" id="irrigationResult"></div>
+                </div>
+            </div>
+
+            <!-- Fertilizer Guide Module -->
+            <div class="feature-module">
+                <div class="module-header">
+                    <div class="module-icon">🧪</div>
+                    <div class="module-title">
+                        <h3>Fertilizer Guide</h3>
+                        <p>Personalized fertilizer advice</p>
+                    </div>
+                </div>
+                <div class="module-content">
+                    <div class="form-group">
+                        <label>Crop</label>
+                        <input type="text" id="fertCrop" placeholder="Enter crop name">
+                    </div>
+                    <div class="form-group">
+                        <label>Soil Type</label>
+                        <select id="fertSoilType">
+                            <option value="loamy">Loamy</option>
+                            <option value="clay">Clay</option>
+                            <option value="sandy">Sandy</option>
+                            <option value="black">Black</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Growth Stage</label>
+                        <select id="growthStage">
+                            <option value="seedling">Seedling</option>
+                            <option value="vegetative">Vegetative</option>
+                            <option value="flowering">Flowering</option>
+                            <option value="fruiting">Fruiting</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="getFertilizerRecommendation()">Get Fertilizer Plan</button>
+                    <div class="result-box" id="fertResult"></div>
+                </div>
+            </div>
+
+            <!-- Pest Detection Module -->
+            <div class="feature-module">
+                <div class="module-header">
+                    <div class="module-icon">🐛</div>
+                    <div class="module-title">
+                        <h3>Pest Detection</h3>
+                        <p>AI-based pest identification</p>
+                    </div>
+                </div>
+                <div class="module-content">
+                    <div class="form-group">
+                        <label>Upload Plant/Pest Image</label>
+                        <input type="file" id="pestImage" accept="image/*">
+                    </div>
+                    <button class="btn" onclick="detectPest()">Analyze Image</button>
+                    <div class="result-box" id="pestResult"></div>
+                </div>
+            </div>
+
+            <!-- Market Prices Module -->
+            <div class="feature-module">
+                <div class="module-header">
+                    <div class="module-icon">📊</div>
+                    <div class="module-title">
+                        <h3>Market Prices</h3>
+                        <p>Real-time mandi prices</p>
+                    </div>
+                </div>
+                <div class="module-content">
+                    <div class="form-group">
+                        <label>State</label>
+                        <input type="text" id="marketState" placeholder="Enter state">
+                    </div>
+                    <div class="form-group">
+                        <label>Commodity</label>
+                        <input type="text" id="commodity" placeholder="e.g., Rice, Wheat">
+                    </div>
+                    <button class="btn" onclick="getMarketPrices()">Get Prices</button>
+                    <div class="result-box" id="marketResult"></div>
+                </div>
+            </div>
+
+            <!-- Profit Calculator Module -->
+            <div class="feature-module">
+                <div class="module-header">
+                    <div class="module-icon">💰</div>
+                    <div class="module-title">
+                        <h3>Profit Calculator</h3>
+                        <p>Estimate your earnings</p>
+                    </div>
+                </div>
+                <div class="module-content">
+                    <div class="form-group">
+                        <label>Crop</label>
+                        <input type="text" id="profitCrop" placeholder="Enter crop name">
+                    </div>
+                    <div class="form-group">
+                        <label>Land Size (acres)</label>
+                        <input type="number" id="profitLandSize" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label>Expected Yield (quintals/acre)</label>
+                        <input type="number" id="expectedYield" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label>Market Price (₹/quintal)</label>
+                        <input type="number" id="marketPrice">
+                    </div>
+                    <div class="form-group">
+                        <label>Total Cost (₹)</label>
+                        <input type="number" id="totalCost">
+                    </div>
+                    <button class="btn" onclick="calculateProfit()">Calculate Profit</button>
+                    <div class="result-box" id="profitResult"></div>
+                </div>
+            </div>
+
+            <!-- Government Schemes Module -->
+            <div class="feature-module">
+                <div class="module-header">
+                    <div class="module-icon">🏛️</div>
+                    <div class="module-title">
+                        <h3>Government Schemes</h3>
+                        <p>Subsidies & eligibility</p>
+                    </div>
+                </div>
+                <div class="module-content">
+                    <div class="form-group">
+                        <label>Land Size (acres)</label>
+                        <input type="number" id="schemeLandSize" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="farmerCategory">
+                            <option value="small">Small Farmer (< 5 acres)</option>
+                            <option value="marginal">Marginal Farmer (< 2.5 acres)</option>
+                            <option value="women">Women Farmer</option>
+                        </select>
+                    </div>
+                    <button class="btn" onclick="checkSchemes()">Check Eligibility</button>
+                    <div class="result-box" id="schemeResult"></div>
+                </div>
+            </div>
+
+            <!-- Contact Dealers Module -->
+            <div class="feature-module">
+                <div class="module-header">
+                    <div class="module-icon">📞</div>
+                    <div class="module-title">
+                        <h3>Contact Dealers</h3>
+                        <p>Connect with buyers & suppliers</p>
+                    </div>
+                </div>
+                <div class="module-content">
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="switchDealerTab('buyers')">Buyers</button>
+                        <button class="tab-btn" onclick="switchDealerTab('fertilizer')">Fertilizers</button>
+                        <button class="tab-btn" onclick="switchDealerTab('equipment')">Equipment</button>
+                        <button class="tab-btn" onclick="switchDealerTab('seeds')">Seeds</button>
+                    </div>
+                    <div class="result-box active" id="dealerResult">
+                        <p>Select a category to view dealers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Voice Recognition
+        let recognition = null;
+        let isVoiceActive = false;
+        let synthesis = window.speechSynthesis;
+
+        // Initialize Speech Recognition
+        function initSpeechRecognition() {
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.continuous = true;
+                recognition.interimResults = true;
+                recognition.lang = 'en-IN';
+
+                recognition.onstart = () => {
+                    document.getElementById('micIcon').classList.add('listening');
+                    document.getElementById('voiceStatus').textContent = 'Listening... Speak now';
+                };
+
+                recognition.onresult = (event) => {
+                    let transcript = '';
+                    for (let i = event.resultIndex; i < event.results.length; i++) {
+                        transcript += event.results[i][0].transcript;
+                    }
+                    document.getElementById('transcript').textContent = transcript;
+
+                    if (event.results[event.results.length - 1].isFinal) {
+                        processVoiceCommand(transcript);
+                    }
+                };
+
+                recognition.onerror = (event) => {
+                    console.error('Speech recognition error:', event.error);
+                    document.getElementById('voiceStatus').textContent = 'Error: ' + event.error;
+                    document.getElementById('micIcon').classList.remove('listening');
+                };
+
+                recognition.onend = () => {
+                    document.getElementById('micIcon').classList.remove('listening');
+                    if (isVoiceActive) {
+                        recognition.start(); // Restart if still active
+                    }
+                };
+
+                return true;
+            } else {
+                alert('Speech recognition not supported. Please use Chrome or Edge.');
+                return false;
+            }
+        }
+
+        // Toggle Voice Mode
+        function toggleVoiceMode() {
+            const voiceToggle = document.getElementById('voiceToggle');
+            const voicePanel = document.getElementById('voicePanel');
+
+            if (!isVoiceActive) {
+                if (!recognition && !initSpeechRecognition()) {
+                    return;
+                }
+
+                isVoiceActive = true;
+                voiceToggle.classList.add('active');
+                voiceToggle.innerHTML = '<span>🔴</span><span>Stop Voice</span>';
+                voicePanel.classList.add('active');
+                recognition.start();
+            } else {
+                isVoiceActive = false;
+                voiceToggle.classList.remove('active');
+                voiceToggle.innerHTML = '<span>🎤</span><span>Voice Mode</span>';
+                voicePanel.classList.remove('active');
+                recognition.stop();
+                document.getElementById('voiceStatus').textContent = 'Voice mode stopped';
+            }
+        }
+
+        // Process Voice Commands
+        function processVoiceCommand(command) {
+            const lowerCommand = command.toLowerCase();
+            let response = '';
+
+            // Detect intent
+            if (lowerCommand.includes('crop') || lowerCommand.includes('recommend')) {
+                response = 'I can help you with crop recommendations. Please use the Crop Recommendation module and fill in your soil type and season.';
+            } else if (lowerCommand.includes('water') || lowerCommand.includes('irrigation')) {
+                response = 'For irrigation scheduling, please check the Smart Irrigation module. I can help you optimize water usage.';
+            } else if (lowerCommand.includes('fertilizer') || lowerCommand.includes('nutrient')) {
+                response = 'I can provide fertilizer recommendations. Use the Fertilizer Guide module with your crop and soil details.';
+            } else if (lowerCommand.includes('pest') || lowerCommand.includes('disease')) {
+                response = 'For pest detection, upload an image of the affected plant in the Pest Detection module.';
+            } else if (lowerCommand.includes('price') || lowerCommand.includes('market')) {
+                response = 'Check the Market Prices module for real-time commodity prices in your area.';
+            } else if (lowerCommand.includes('profit') || lowerCommand.includes('income')) {
+                response = 'Use the Profit Calculator to estimate your earnings based on crop, yield, and costs.';
+            } else if (lowerCommand.includes('scheme') || lowerCommand.includes('subsidy')) {
+                response = 'Check the Government Schemes module to see what subsidies you qualify for.';
+            } else {
+                response = 'I can help you with crop recommendations, irrigation, fertilizers, pest detection, market prices, profit calculations, and government schemes. What would you like to know?';
+            }
+
+            showVoiceResponse(response);
+        }
+
+        // Show Voice Response
+        function showVoiceResponse(text) {
+            const responseBox = document.getElementById('voiceResponseBox');
+            const responseText = document.getElementById('voiceResponse');
+            responseText.textContent = text;
+            responseBox.classList.add('active');
+        }
+
+        // Speak Response
+        function speakResponse() {
+            const text = document.getElementById('voiceResponse').textContent;
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-IN';
+            utterance.rate = 0.9;
+            synthesis.speak(utterance);
+        }
+
+        // Crop Recommendation
+        async function getCropRecommendation() {
+            const soilType = document.getElementById('cropSoilType').value;
+            const season = document.getElementById('cropSeason').value;
+            const landSize = document.getElementById('cropLandSize').value;
+
+            if (!landSize) {
+                alert('Please enter land size');
+                return;
+            }
+
+            const resultBox = document.getElementById('cropResult');
+            resultBox.innerHTML = '<div class="loading"></div> Analyzing...';
+            resultBox.classList.add('active');
+
+            // Simulate API call
+            setTimeout(() => {
+                const recommendations = getCropRecommendationData(soilType, season);
+                resultBox.innerHTML = `
+                    <h4 style="margin-bottom: 15px; color: var(--primary);">Recommended Crops</h4>
+                    ${recommendations.map(crop => `
+                        <div class="result-item">
+                            <span><strong>${crop.name}</strong></span>
+                            <span style="color: var(--primary);">${crop.yield} quintals/acre</span>
+                        </div>
+                        <div style="padding: 10px 0; color: #666; font-size: 0.9em;">
+                            ${crop.notes}
+                        </div>
+                    `).join('')}
+                `;
+            }, 1500);
+        }
+
+        function getCropRecommendationData(soil, season) {
+            const recommendations = {
+                'loamy-kharif': [
+                    { name: 'Rice', yield: '25-30', notes: 'Requires good water availability. Best for monsoon season.' },
+                    { name: 'Cotton', yield: '15-20', notes: 'Suitable for moderate rainfall areas.' }
+                ],
+                'clay-rabi': [
+                    { name: 'Wheat', yield: '20-25', notes: 'Ideal for clay soil. Requires less water.' },
+                    { name: 'Gram', yield: '12-15', notes: 'Good nitrogen fixer for soil.' }
+                ]
+            };
+
+            return recommendations[`${soil}-${season}`] || [
+                { name: 'Rice', yield: '20-25', notes: 'Versatile crop suitable for most conditions.' },
+                { name: 'Vegetables', yield: '15-20', notes: 'Good market demand and quick returns.' }
+            ];
+        }
+
+        // Irrigation Schedule
+        async function getIrrigationSchedule() {
+            const crop = document.getElementById('irrigationCrop').value;
+            const moisture = document.getElementById('soilMoisture').value;
+            const temp = document.getElementById('temperature').value;
+
+            if (!crop || !moisture || !temp) {
+                alert('Please fill all fields');
+                return;
+            }
+
+            const resultBox = document.getElementById('irrigationResult');
+            resultBox.innerHTML = '<div class="loading"></div> Calculating...';
+            resultBox.classList.add('active');
+
+            setTimeout(() => {
+                const schedule = calculateIrrigationSchedule(moisture, temp);
+                resultBox.innerHTML = `
+                    <h4 style="margin-bottom: 15px; color: var(--primary);">Irrigation Schedule for ${crop}</h4>
+                    <div class="result-item">
+                        <span>Next Irrigation:</span>
+                        <span><strong>${schedule.nextIrrigation}</strong></span>
+                    </div>
+                    <div class="result-item">
+                        <span>Water Required:</span>
+                        <span><strong>${schedule.waterAmount} liters/acre</strong></span>
+                    </div>
+                    <div class="result-item">
+                        <span>Frequency:</span>
+                        <span><strong>Every ${schedule.frequency} days</strong></span>
+                    </div>
+                    <div class="alert alert-info" style="margin-top: 15px;">
+                        ${schedule.recommendation}
+                    </div>
+                `;
+            }, 1500);
+        }
+
+        function calculateIrrigationSchedule(moisture, temp) {
+            const moistureLevel = parseInt(moisture);
+            const temperature = parseInt(temp);
+
+            let nextIrrigation = 'Today';
+            let waterAmount = 1000;
+            let frequency = 3;
+            let recommendation = '';
+
+            if (moistureLevel < 30) {
+                nextIrrigation = 'Immediately';
+                waterAmount = 1500;
+                frequency = 2;
+                recommendation = '⚠️ Soil moisture is low. Irrigate immediately to prevent crop stress.';
+            } else if (moistureLevel < 50) {
+                nextIrrigation = 'Within 24 hours';
+                waterAmount = 1200;
+                frequency = 3;
+                recommendation = 'Soil moisture is moderate. Plan irrigation soon.';
+            } else {
+                nextIrrigation = 'After 2-3 days';
+                waterAmount = 800;
+                frequency = 4;
+                recommendation = '✓ Soil moisture is adequate. Continue monitoring.';
+            }
+
+            if (temperature > 35) {
+                waterAmount += 300;
+                recommendation += ' High temperature detected. Increase water amount.';
+            }
+
+            return { nextIrrigation, waterAmount, frequency, recommendation };
+        }
+
+        // Fertilizer Recommendation
+        async function getFertilizerRecommendation() {
+            const crop = document.getElementById('fertCrop').value;
+            const soilType = document.getElementById('fertSoilType').value;
+            const stage = document.getElementById('growthStage').value;
+
+            if (!crop) {
+                alert('Please enter crop name');
+                return;
+            }
+
+            const resultBox = document.getElementById('fertResult');
+            resultBox.innerHTML = '<div class="loading"></div> Analyzing soil requirements...';
+            resultBox.classList.add('active');
+
+            setTimeout(() => {
+                const fertilizer = getFertilizerData(crop, stage);
+                resultBox.innerHTML = `
+                    <h4 style="margin-bottom: 15px; color: var(--primary);">Fertilizer Plan for ${crop}</h4>
+                    <div class="result-item">
+                        <span>Nitrogen (N):</span>
+                        <span><strong>${fertilizer.N} kg/acre</strong></span>
+                    </div>
+                    <div class="result-item">
+                        <span>Phosphorus (P):</span>
+                        <span><strong>${fertilizer.P} kg/acre</strong></span>
+                    </div>
+                    <div class="result-item">
+                        <span>Potassium (K):</span>
+                        <span><strong>${fertilizer.K} kg/acre</strong></span>
+                    </div>
+                    <div class="alert alert-success" style="margin-top: 15px;">
+                        <strong>Recommended:</strong> ${fertilizer.recommendation}
+                    </div>
+                    <div style="margin-top: 10px; padding: 15px; background: #fff3cd; border-radius: 8px;">
+                        <strong>Application Tips:</strong><br>
+                        ${fertilizer.tips}
+                    </div>
+                `;
+            }, 1500);
+        }
+
+        function getFertilizerData(crop, stage) {
+            const data = {
+                seedling: { N: 20, P: 30, K: 20, recommendation: 'Use starter fertilizer with high phosphorus', tips: 'Apply near the root zone. Avoid direct contact with seeds.' },
+                vegetative: { N: 40, P: 20, K: 30, recommendation: 'Focus on nitrogen for leaf growth', tips: 'Split application in 2-3 doses. Apply after irrigation.' },
+                flowering: { N: 30, P: 40, K: 40, recommendation: 'Increase phosphorus and potassium', tips: 'Apply during bud formation. Ensure adequate moisture.' },
+                fruiting: { N: 20, P: 30, K: 50, recommendation: 'High potassium for fruit development', tips: 'Reduce nitrogen. Focus on potassium-rich fertilizers.' }
+            };
+            return data[stage] || data.vegetative;
+        }
+
+        // Pest Detection
+        async function detectPest() {
+            const fileInput = document.getElementById('pestImage');
+            if (!fileInput.files || !fileInput.files[0]) {
+                alert('Please upload an image');
+                return;
+            }
+
+            const resultBox = document.getElementById('pestResult');
+            resultBox.innerHTML = '<div class="loading"></div> Analyzing image...';
+            resultBox.classList.add('active');
+
+            // Simulate AI analysis
+            setTimeout(() => {
+                const pest = {
+                    name: 'Leaf Blight',
+                    severity: 'Moderate',
+                    treatment: 'Apply copper-based fungicide. Remove infected leaves.',
+                    prevention: 'Maintain proper spacing between plants. Ensure good air circulation.'
+                };
+
+                resultBox.innerHTML = `
+                    <h4 style="margin-bottom: 15px; color: var(--danger);">Detection Result</h4>
+                    <div class="result-item">
+                        <span>Identified Issue:</span>
+                        <span><strong>${pest.name}</strong></span>
+                    </div>
+                    <div class="result-item">
+                        <span>Severity:</span>
+                        <span style="color: var(--accent);"><strong>${pest.severity}</strong></span>
+                    </div>
+                    <div class="alert alert-error" style="margin-top: 15px;">
+                        <strong>Treatment:</strong><br>${pest.treatment}
+                    </div>
+                    <div class="alert alert-info" style="margin-top: 10px;">
+                        <strong>Prevention:</strong><br>${pest.prevention}
+                    </div>
+                `;
+            }, 2000);
+        }
+
+        // Market Prices
+        async function getMarketPrices() {
+            const state = document.getElementById('marketState').value;
+            const commodity = document.getElementById('commodity').value;
+
+            if (!state || !commodity) {
+                alert('Please fill all fields');
+                return;
+            }
+
+            const resultBox = document.getElementById('marketResult');
+            resultBox.innerHTML = '<div class="loading"></div> Fetching market prices...';
+            resultBox.classList.add('active');
+
+            setTimeout(() => {
+                const prices = [
+                    { market: 'Bangalore Mandi', price: '₹2,500', trend: '↑ +5%' },
+                    { market: 'Mysore Mandi', price: '₹2,450', trend: '↓ -2%' },
+                    { market: 'Hubli Mandi', price: '₹2,520', trend: '↑ +3%' }
+                ];
+
+                resultBox.innerHTML = `
+                    <h4 style="margin-bottom: 15px; color: var(--primary);">${commodity} Prices in ${state}</h4>
+                    ${prices.map(p => `
+                        <div class="result-item">
+                            <span><strong>${p.market}</strong></span>
+                            <span>
+                                ${p.price}
+                                <small style="color: ${p.trend.includes('↑') ? 'green' : 'red'};">${p.trend}</small>
+                            </span>
+                        </div>
+                    `).join('')}
+                    <div class="alert alert-info" style="margin-top: 15px;">
+                        Last updated: ${new Date().toLocaleString()}
+                    </div>
+                `;
+            }, 1500);
+        }
+
+        // Profit Calculator
+        function calculateProfit() {
+            const crop = document.getElementById('profitCrop').value;
+            const landSize = parseFloat(document.getElementById('profitLandSize').value);
+            const yield_ = parseFloat(document.getElementById('expectedYield').value);
+            const price = parseFloat(document.getElementById('marketPrice').value);
+            const cost = parseFloat(document.getElementById('totalCost').value);
+
+            if (!crop || !landSize || !yield_ || !price || !cost) {
+                alert('Please fill all fields');
+                return;
+            }
+
+            const totalYield = landSize * yield_;
+            const revenue = totalYield * price;
+            const profit = revenue - cost;
+            const profitMargin = ((profit / revenue) * 100).toFixed(2);
+
+            const resultBox = document.getElementById('profitResult');
+            resultBox.classList.add('active');
+            resultBox.innerHTML = `
+                <h4 style="margin-bottom: 15px; color: var(--primary);">Profit Analysis for ${crop}</h4>
+                <div class="result-item">
+                    <span>Total Production:</span>
+                    <span><strong>${totalYield.toFixed(2)} quintals</strong></span>
+                </div>
+                <div class="result-item">
+                    <span>Total Revenue:</span>
+                    <span><strong>₹${revenue.toLocaleString()}</strong></span>
+                </div>
+                <div class="result-item">
+                    <span>Total Cost:</span>
+                    <span><strong>₹${cost.toLocaleString()}</strong></span>
+                </div>
+                <div class="result-item" style="border-top: 2px solid var(--primary); padding-top: 15px; margin-top: 10px;">
+                    <span style="font-size: 1.2em;">Net Profit:</span>
+                    <span style="font-size: 1.3em; color: ${profit > 0 ? 'green' : 'red'};"><strong>₹${profit.toLocaleString()}</strong></span>
+                </div>
+                <div class="result-item">
+                    <span>Profit Margin:</span>
+                    <span style="color: ${profit > 0 ? 'green' : 'red'};"><strong>${profitMargin}%</strong></span>
+                </div>
+                <div class="alert ${profit > 0 ? 'alert-success' : 'alert-error'}" style="margin-top: 15px;">
+                    ${profit > 0 ? '✓ Profitable venture! Good returns expected.' : '⚠️ Loss expected. Consider cost optimization or crop change.'}
+                </div>
+            `;
+        }
+
+        // Government Schemes
+        async function checkSchemes() {
+            const landSize = document.getElementById('schemeLandSize').value;
+            const category = document.getElementById('farmerCategory').value;
+
+            if (!landSize) {
+                alert('Please enter land size');
+                return;
+            }
+
+            const resultBox = document.getElementById('schemeResult');
+            resultBox.innerHTML = '<div class="loading"></div> Checking eligibility...';
+            resultBox.classList.add('active');
+
+            setTimeout(() => {
+                const schemes = [
+                    { name: 'PM-KISAN', amount: '₹6,000/year', eligibility: 'Eligible', details: 'Direct income support' },
+                    { name: 'Crop Insurance (PMFBY)', amount: 'Coverage up to ₹2 lakh', eligibility: 'Eligible', details: 'Protect against crop loss' },
+                    { name: 'Kisan Credit Card', amount: 'Credit up to ₹3 lakh', eligibility: 'Eligible', details: 'Low-interest farm loans' },
+                    { name: 'Soil Health Card', amount: 'Free', eligibility: 'Eligible', details: 'Free soil testing' }
+                ];
+
+                resultBox.innerHTML = `
+                    <h4 style="margin-bottom: 15px; color: var(--primary);">Available Schemes</h4>
+                    ${schemes.map(s => `
+                        <div style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px; border-left: 4px solid var(--primary);">
+                            <div class="result-item" style="border-bottom: none; padding: 0 0 10px 0;">
+                                <span><strong>${s.name}</strong></span>
+                                <span style="color: green; font-weight: 600;">${s.eligibility}</span>
+                            </div>
+                            <div style="color: #666; margin-top: 5px;">
+                                <div><strong>Benefit:</strong> ${s.amount}</div>
+                                <div><strong>Details:</strong> ${s.details}</div>
+                            </div>
+                        </div>
+                    `).join('')}
+                    <div class="alert alert-success">
+                        You are eligible for ${schemes.length} government schemes!
+                    </div>
+                `;
+            }, 1500);
+        }
+
+        // Dealer Tabs
+        function switchDealerTab(category) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const resultBox = document.getElementById('dealerResult');
+            const dealers = getDealerData(category);
+
+            resultBox.innerHTML = `
+                <h4 style="margin-bottom: 15px; color: var(--primary);">${category.charAt(0).toUpperCase() + category.slice(1)} Contacts</h4>
+                ${dealers.map(d => `
+                    <div style="margin-bottom: 15px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                        <div style="font-weight: 600; margin-bottom: 8px;">${d.name}</div>
+                        <div style="color: #666; font-size: 0.9em;">
+                            <div>📍 ${d.location}</div>
+                            <div>📞 ${d.phone}</div>
+                            <div>⭐ Rating: ${d.rating}/5</div>
+                        </div>
+                    </div>
+                `).join('')}
+            `;
+        }
+
+        function getDealerData(category) {
+            const data = {
+                buyers: [
+                    { name: 'Karnataka Grain Traders', location: 'Bangalore', phone: '+91-9876543210', rating: 4.5 },
+                    { name: 'South India Commodities', location: 'Mysore', phone: '+91-9876543211', rating: 4.2 }
+                ],
+                fertilizer: [
+                    { name: 'Coromandel Fertilizers', location: 'Hubli', phone: '+91-9876543212', rating: 4.7 },
+                    { name: 'IFFCO Dealer', location: 'Belgaum', phone: '+91-9876543213', rating: 4.4 }
+                ],
+                equipment: [
+                    { name: 'Mahindra Tractors', location: 'Bangalore', phone: '+91-9876543214', rating: 4.6 },
+                    { name: 'John Deere Dealer', location: 'Mysore', phone: '+91-9876543215', rating: 4.5 }
+                ],
+                seeds: [
+                    { name: 'Mahyco Seeds', location: 'Bangalore', phone: '+91-9876543216', rating: 4.3 },
+                    { name: 'Nuziveedu Seeds', location: 'Hubli', phone: '+91-9876543217', rating: 4.1 }
+                ]
+            };
+            return data[category] || [];
+        }
+
+        // Language Change
+        function changeLanguage() {
+            const lang = document.getElementById('languageSelect').value;
+            if (recognition) {
+                recognition.lang = getLanguageCode(lang);
+            }
+            // Show alert
+            alert('Language changed to ' + document.getElementById('languageSelect').options[document.getElementById('languageSelect').selectedIndex].text);
+        }
+
+        function getLanguageCode(lang) {
+            const codes = {
+                'en': 'en-IN',
+                'hi': 'hi-IN',
+                'kn': 'kn-IN',
+                'ta': 'ta-IN',
+                'te': 'te-IN'
+            };
+            return codes[lang] || 'en-IN';
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            console.log('KrishiShakti Unified Dashboard Loaded');
+            // Show initial dealer data
+            const resultBox = document.getElementById('dealerResult');
+            resultBox.innerHTML = '<p style="text-align: center; color: #666;">Select a category above to view dealer contacts</p>';
+        };
+    </script>
+</body>
+</html>

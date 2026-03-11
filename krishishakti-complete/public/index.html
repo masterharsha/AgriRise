@@ -1,0 +1,309 @@
+                                <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrishiShakti - AI Agricultural Assistant</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container welcome-screen" id="welcomeScreen">
+        <div class="hero-section">
+            <div class="hero-image">
+                <img src="images/farmer-smiling.svg" alt="Farmer" id="welcomeImage">
+                <div class="overlay"></div>
+            </div>
+            <div class="content">
+                <h1 class="logo"><img src="images/logo.svg" alt="KrishiShakti Logo" class="logo-img"> KrishiShakti</h1>
+                <p class="tagline">Empowering Farmers with AI Technology</p>
+
+                <div class="mode-selection">
+                    <h2>Select Your Mode / अपना मोड चुनें / ನಿಮ್ಮ ಮೋಡ್ ಆಯ್ಕೆಮಾಡಿ</h2>
+
+                    <div class="mode-buttons">
+                        <button class="mode-btn voice-btn" onclick="showVoiceMode()">
+                            <div class="icon">🎤</div>
+                            <div class="text">Voice Mode<br>वॉयस मोड<br>ವಾಯ್ಸ್ ಮೋಡ್</div>
+                        </button>
+
+                        <button class="mode-btn manual-btn" onclick="showLanguageSelection()">
+                            <div class="icon">📱</div>
+                            <div class="text">Manual Mode<br>मैनुअल मोड<br>ಮ್ಯಾನುವಲ್ ಮೋಡ್</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="ai-info">
+                    <p class="note">🎤 Use voice mode to speak with AI assistant</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Voice Mode Screen -->
+    <div class="container voice-screen hidden" id="voiceScreen">
+        <div class="voice-content">
+            <h2>Voice Mode Active</h2>
+            <div class="voice-animation">
+                <div class="mic-icon" id="micIcon">🎤</div>
+                <p class="status" id="voiceStatus">Click microphone to speak...</p>
+            </div>
+
+            <div class="voice-controls">
+                <button class="voice-control-btn start-btn" id="startVoiceBtn" onclick="startVoiceRecognition()">
+                    <span>🎤 Start Speaking</span>
+                </button>
+                <button class="voice-control-btn stop-btn hidden" id="stopVoiceBtn" onclick="stopVoiceRecognition()">
+                    <span>⏹️ Stop</span>
+                </button>
+            </div>
+
+            <div class="voice-transcript">
+                <h3>Your Question:</h3>
+                <p id="voiceTranscript">Waiting for your voice input...</p>
+            </div>
+
+            <div class="voice-response hidden" id="voiceResponseContainer">
+                <h3>AI Response:</h3>
+                <p id="voiceResponse"></p>
+                <button class="speak-response-btn" onclick="speakResponse()">🔊 Hear Response</button>
+            </div>
+
+            <button class="end-voice-btn" onclick="endVoiceMode()">Exit Voice Mode</button>
+        </div>
+    </div>
+
+    <!-- Language Selection Screen -->
+    <div class="container language-screen hidden" id="languageScreen">
+        <div class="language-content">
+            <div class="language-bg">
+                <img src="images/farmer-smiling.svg" alt="AI Farming">
+                <div class="overlay"></div>
+            </div>
+            <h2>Select Language / भाषा चुनें / ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ</h2>
+
+            <div class="language-grid">
+                <button class="lang-btn" onclick="setLanguage('en')">English</button>
+                <button class="lang-btn" onclick="setLanguage('hi')">हिन्दी (Hindi)</button>
+                <button class="lang-btn" onclick="setLanguage('kn')">ಕನ್ನಡ (Kannada)</button>
+                <button class="lang-btn" onclick="setLanguage('ta')">தமிழ் (Tamil)</button>
+                <button class="lang-btn" onclick="setLanguage('te')">తెలుగు (Telugu)</button>
+                <button class="lang-btn" onclick="setLanguage('ml')">മലയാളം (Malayalam)</button>
+                <button class="lang-btn" onclick="setLanguage('mr')">मराठी (Marathi)</button>
+                <button class="lang-btn" onclick="setLanguage('bn')">বাংলা (Bengali)</button>
+                <button class="lang-btn" onclick="setLanguage('gu')">ગુજરાતી (Gujarati)</button>
+                <button class="lang-btn" onclick="setLanguage('pa')">ਪੰਜਾਬੀ (Punjabi)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mode Selection (Krishi Mitra / Nari Shakti) -->
+    <div class="container mode-screen hidden" id="modeScreen">
+        <h2 id="modeTitle">Select Mode</h2>
+
+        <div class="farm-mode-selection">
+            <div class="farm-mode-card krishi-mitra" onclick="selectFarmMode('krishi-mitra')">
+                <img src="images/old-male-farmer.svg" alt="Krishi Mitra">
+                <div class="overlay"></div>
+                <div class="card-content">
+                    <h3 id="krishiMitraTitle">Krishi Mitra</h3>
+                    <p id="krishiMitraDesc">Complete farming assistance and guidance</p>
+                </div>
+            </div>
+
+            <div class="farm-mode-card nari-shakti" onclick="selectFarmMode('nari-shakti')">
+                <img src="images/woman-farmer.svg" alt="Nari Shakti">
+                <div class="overlay"></div>
+                <div class="card-content">
+                    <h3 id="nariShaktiTitle">Nari Shakti</h3>
+                    <p id="nariShaktiDesc">Women empowerment in agriculture</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div class="container login-screen hidden" id="loginScreen">
+        <div class="login-content">
+            <div class="login-bg">
+                <img src="images/farmer-smiling.svg" alt="Login Background">
+                <div class="overlay"></div>
+            </div>
+
+            <div class="login-form">
+                <h2 id="loginTitle">Farmer Details</h2>
+                <p id="loginSubtitle">Please provide your information</p>
+
+                <form id="farmerForm" onsubmit="return submitLogin(event)">
+                    <div class="form-group">
+                        <label id="labelName">Name</label>
+                        <input type="text" id="farmerName" required placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label id="labelVillage">Village</label>
+                        <input type="text" id="farmerVillage" required placeholder="Enter village name">
+                    </div>
+
+                    <div class="form-group">
+                        <label id="labelState">State</label>
+                        <input type="text" id="farmerState" required placeholder="Enter state">
+                    </div>
+
+                    <div class="form-group">
+                        <label id="labelLandSize">Land Size (acres)</label>
+                        <input type="number" id="farmerLandSize" required placeholder="Enter land size" step="0.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label id="labelSoilType">Soil Type</label>
+                        <select id="farmerSoilType" required>
+                            <option value="">Select soil type</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="labelCrop">Current/Planned Crop</label>
+                        <input type="text" id="farmerCrop" required placeholder="Enter crop name">
+                    </div>
+
+                    <div class="form-group">
+                        <label id="labelWaterSource">Water Source</label>
+                        <select id="farmerWaterSource" required>
+                            <option value="">Select water source</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">Continue</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="container dashboard-screen hidden" id="dashboardScreen">
+        <!-- Navigation -->
+        <nav class="dashboard-nav">
+            <div class="nav-brand">
+                <h3><img src="images/logo.svg" alt="KrishiShakti Logo" class="nav-logo-img"> KrishiShakti</h3>
+                <p id="farmerNameDisplay"></p>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </nav>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <div class="dashboard-header">
+                <h1 id="dashboardTitle">Dashboard</h1>
+                <div class="mode-badge" id="modeBadge"></div>
+            </div>
+
+            <!-- Feature Cards -->
+            <div class="feature-grid">
+                <!-- Crop Recommendation -->
+                <div class="feature-card" onclick="openFeature('crop-recommendation')">
+                    <div class="feature-image">
+                        <img src="images/dashboard/crop-recommendation.jpg" alt="Crop Recommendation">
+                    </div>
+                    <h3 id="featureCropTitle">Crop Recommendation</h3>
+                    <p id="featureCropDesc">AI-guided crop selection</p>
+                </div>
+
+                <!-- Smart Irrigation -->
+                <div class="feature-card" onclick="openFeature('irrigation')">
+                    <div class="feature-image">
+                        <img src="images/dashboard/smart-irrigation.jpg" alt="Smart Irrigation">
+                    </div>
+                    <h3 id="featureIrrigationTitle">Smart Irrigation</h3>
+                    <p id="featureIrrigationDesc">IoT-based water management</p>
+                </div>
+
+                <!-- Fertilizer Recommendation -->
+                <div class="feature-card" onclick="openFeature('fertilizer')">
+                    <div class="feature-image">
+                        <img src="images/dashboard/fertilizer-guide.jpg" alt="Fertilizer Guide">
+                    </div>
+                    <h3 id="featureFertilizerTitle">Fertilizer Guide</h3>
+                    <p id="featureFertilizerDesc">Personalized fertilizer advice</p>
+                </div>
+
+                <!-- Pest Detection -->
+                <div class="feature-card" onclick="openFeature('pest-detection')">
+                    <div class="feature-image">
+                        <img src="images/dashboard/pest-detection.jpg" alt="Pest Detection">
+                    </div>
+                    <h3 id="featurePestTitle">Pest Detection</h3>
+                    <p id="featurePestDesc">Camera-based pest identification</p>
+                </div>
+
+                <!-- Market Prices -->
+                <div class="feature-card" onclick="openFeature('market')">
+                    <div class="feature-image">
+                        <img src="images/dashboard/market-prices.jpg" alt="Market Prices">
+                    </div>
+                    <h3 id="featureMarketTitle">Market Prices</h3>
+                    <p id="featureMarketDesc">Real-time mandi prices</p>
+                </div>
+
+                <!-- Government Subsidies -->
+                <div class="feature-card" onclick="openFeature('subsidies')">
+                    <div class="feature-image">
+                        <img src="images/dashboard/government-schemes.jpg" alt="Government Schemes">
+                    </div>
+                    <h3 id="featureSubsidyTitle">Government Schemes</h3>
+                    <p id="featureSubsidyDesc">Subsidy alerts & eligibility</p>
+                </div>
+
+                <!-- Profit Calculator -->
+                <div class="feature-card" onclick="openFeature('profit-calculator')">
+                    <div class="feature-image">
+                        <img src="images/dashboard/profit-calculator.jpg" alt="Profit Calculator">
+                    </div>
+                    <h3 id="featureProfitTitle">Profit Calculator</h3>
+                    <p id="featureProfitDesc">Estimate your earnings</p>
+                </div>
+
+                <!-- Contact Dealers -->
+                <div class="feature-card" onclick="openFeature('dealers')">
+                    <div class="feature-image">
+                        <img src="images/dashboard/contact-dealers.jpg" alt="Contact Dealers">
+                    </div>
+                    <h3 id="featureDealerTitle">Contact Dealers</h3>
+                    <p id="featureDealerDesc">Direct market access</p>
+                </div>
+
+                <!-- Women Specific (Nari Shakti only) -->
+                <div class="feature-card women-only hidden" onclick="openFeature('women-finance')">
+                    <div class="feature-image">
+                        <img src="images/dashboard/financial-planning.jpg" alt="Financial Planning">
+                    </div>
+                    <h3 id="featureWomenTitle">Financial Planning</h3>
+                    <p id="featureWomenDesc">Income & savings tracker</p>
+                </div>
+
+                <!-- Complete Agri Platform (All-in-One) -->
+                <div class="feature-card" onclick="window.location.href='complete_agri.html'" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <div class="feature-image">
+                        <img src="images/dashboard/crop-recommendation.jpg" alt="Complete Agri Platform">
+                    </div>
+                    <h3 style="color: white;">🌾 Complete Agri Platform</h3>
+                    <p style="color: white;">All-in-One Agricultural Tools</p>
+                </div>
+
+                <!-- Unified Dashboard (New!) -->
+                <div class="feature-card" onclick="window.location.href='unified_dashboard.html'" style="background: linear-gradient(135deg, #f39c12 0%, #e74c3c 100%); color: white; position: relative;">
+                    <div style="position: absolute; top: 10px; right: 10px; background: white; color: #e74c3c; padding: 5px 12px; border-radius: 15px; font-size: 0.8em; font-weight: 700;">NEW</div>
+                    <div class="feature-image">
+                        <img src="images/dashboard/crop-recommendation.jpg" alt="Unified Dashboard">
+                    </div>
+                    <h3 style="color: white;">🚀 Unified Dashboard</h3>
+                    <p style="color: white;">All Features + Voice Assistant in One Place</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/translations.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
